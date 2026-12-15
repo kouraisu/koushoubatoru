@@ -115,6 +115,17 @@ export default function App() {
   // Detect whether Express/AI backend exists or app is served statically (e.g. GitHub Pages)
   useEffect(() => {
     let active = true;
+    const isKnownStaticHost =
+      typeof window !== 'undefined' &&
+      !API_BASE &&
+      (window.location.hostname.endsWith('.github.io') ||
+        window.location.protocol === 'file:');
+
+    if (isKnownStaticHost) {
+      setBackendMode('static');
+      return;
+    }
+
     const probe = async () => {
       try {
         const res = await fetch(`${API_BASE}/api/health`, { method: 'GET' });
@@ -326,8 +337,8 @@ export default function App() {
 
         const contentType = response.headers.get('content-type') ?? '';
         const isStaticMissingEndpoint =
-          (response.status === 404 || response.status === 405) &&
-          !contentType.includes('application/json');
+          !contentType.includes('application/json') &&
+          (response.status === 404 || response.status === 405 || !API_BASE);
 
         if (isStaticMissingEndpoint) {
           setBackendMode('static');

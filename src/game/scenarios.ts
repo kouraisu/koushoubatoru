@@ -30,7 +30,7 @@ export interface Scenario {
   systemPersona: string;
 }
 
-export const TITLE_BACKDROP_URL = '/src/assets/images/title_bg_1797303771412.jpg';
+export const TITLE_BACKDROP_URL = './src/assets/images/title_bg_1797303771412.jpg';
 
 export const SCENARIOS: Scenario[] = [
   {
@@ -40,7 +40,7 @@ export const SCENARIOS: Scenario[] = [
     opponentName: 'ゼノ・ヴァイス司令官',
     opponentRole: '銀河統括艦隊・第7監査官',
     difficulty: 1,
-    portraitUrl: '/src/assets/images/char_alien_1797303771225.jpg',
+    portraitUrl: './src/assets/images/char_alien_1797303771225.jpg',
     demandQuote: 'あと5分で地球をレーザーで消滅させる。生き残りたければ、論理的な価値を証明しろ。',
     contextSummary:
       '銀河標準効率基準で「整理対象」と判定された地球。相手は感情論を嫌う超官僚型エリート宇宙人だ。',
@@ -92,7 +92,7 @@ export const SCENARIOS: Scenario[] = [
     opponentName: '強欲魔王 ヴァルザーク',
     opponentRole: '暗黒帝国・第48代財務兼任魔王',
     difficulty: 2,
-    portraitUrl: '/src/assets/images/char_demon_1797303772336.jpg',
+    portraitUrl: './src/assets/images/char_demon_1797303772336.jpg',
     demandQuote: '勇者討伐の予算はゼロ円だ！お前たち四天王は気合と根性と自己負担で戦え！',
     contextSummary:
       '城の修繕費と光熱費に頭を抱える現実主義のケチな魔王。あなたは四天王の筆頭として防衛費を勝ち取る必要がある。',
@@ -144,7 +144,7 @@ export const SCENARIOS: Scenario[] = [
     opponentName: 'AI裁判長 ジャッジ・ゼロ',
     opponentRole: '超精密自動化法廷・最高審判ユニット',
     difficulty: 3,
-    portraitUrl: '/src/assets/images/char_ai_judge_1797303774415.jpg',
+    portraitUrl: './src/assets/images/char_ai_judge_1797303774415.jpg',
     demandQuote: '被告人は月曜朝に15分間二度寝した。労働規律違反により終身刑を求刑する。反論せよ。',
     contextSummary:
       '0.01秒の遅延も許さない完璧主義の機械裁判長。5ターンという短い審理で論理の穴を突いて無罪を勝ち取れ。',
@@ -196,7 +196,7 @@ export const SCENARIOS: Scenario[] = [
     opponentName: '美食評論家 黒羽ゴロー',
     opponentRole: '王立美食評議会・毒舌筆頭審査員',
     difficulty: 3,
-    portraitUrl: '/src/assets/images/char_gourmet_1797303773244.jpg',
+    portraitUrl: './src/assets/images/char_gourmet_1797303773244.jpg',
     demandQuote: 'この150円のカップ麺に三ツ星をつけろだと？星0だ！1ミリでも芸術と呼べる要素があるなら言ってみろ！',
     contextSummary:
       '世界中の一流フレンチを食べ歩いた毒舌評論家。ありふれた「安い・早い・旨い」は通用しない。',

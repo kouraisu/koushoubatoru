@@ -11,15 +11,23 @@ AI（Gemini）やローカル判定エンジンを相手に、理不尽な無茶
 
 ---
 
-## GitHub Pages で公開する（静的ホスティング）
+## GitHub Pages で公開する（2通りの方法）
 
-このリポジトリには GitHub Actions ワークフロー（`.github/workflows/deploy.yml`）が含まれており、**GitHub Pages 上でそのまま遊べる構成**になっています。
+※ **`/ (root)` ブランチ配信** では Vite のビルド前のソースが読まれるため画面が動きません。以下の **方法A（推奨）** または **方法B** を設定してください。
 
-1. このリポジトリを GitHub にプッシュします（デフォルトブランチ `main`）。
-2. GitHub リポジトリの **Settings > Pages** を開き、**Source** を **GitHub Actions** に変更します。
-3. 自動ビルドが完了すると公開URLでゲームが動作します。
-   - サーバーレスの静的環境では、キャラクターごとの弱点・NG判定・感情変化を備えた **ローカル判定エンジン** が自動起動します。
-   - 別サーバー（Cloud Run / Render 等）にバックエンドをホストした場合は、Repository Variables の `VITE_API_BASE_URL` にサーバーURLを設定すると、GitHub Pages 上からでもリアルタイム AI 対戦に接続できます。
+### 方法A: GitHub Actions で自動公開する（推奨）
+
+1. このリポジトリを GitHub にプッシュします（`main` または `master` ブランチ）。
+2. リポジトリの **Settings > Pages** を開き、**Build and deployment > Source** を **GitHub Actions** に変更します。
+3. 自動ワークフロー（`.github/workflows/deploy.yml`）がテスト・ビルド・公開を自動実行します。
+
+### 方法B: ブランチの `/docs` フォルダからそのまま公開する
+
+1. リポジトリの **Settings > Pages** を開きます。
+2. **Source** を **Deploy from a branch** にし、ブランチ `main`（または `master`）・フォルダ **`/docs`** を選んで **Save** を押します。
+3. すでにビルド済みの静的ファイルが `/docs` に入っているため、そのまま公開URLで動作します。
+
+> 静的ホスティング上ではサーバー不要のローカル判定エンジンが自動で動作します。別サーバー（Cloud Run / Render 等）にバックエンドをホストした場合は、Repository Variables の `VITE_API_BASE_URL` にサーバーURLを設定するとリアルタイム AI 対戦にも接続できます。
 
 ---
 
