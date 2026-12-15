@@ -1,0 +1,6 @@
+{
+  "name": "無茶振り交渉バトル — 説得極限法廷",
+  "description": "AIの理不尽な無茶振りを制限ターン内に言葉と知略で説得し、納得度100%を目指す交渉バトルゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
